@@ -1,0 +1,20 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ── Document PDFs ─────────────────────────────────────────────────────────
+    // Authenticated users can upload/read/delete files inside the cases tree.
+    // Path: cases/{caseId}/documents/{fileName}
+    match /cases/{caseId}/documents/{fileName} {
+      allow read, write: if request.auth != null;
+    }
+
+    // ── Profile pictures ─────────────────────────────────────────────────────
+    // Each user can only manage their own profile picture.
+    // Path: profile_pictures/{uid}.jpg
+    match /profile_pictures/{uid}.jpg {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

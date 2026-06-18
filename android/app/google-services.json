@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "783209908969",
+    "project_id": "legal-diary-d3677",
+    "storage_bucket": "legal-diary-d3677.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:783209908969:android:d66e7db84237ba70d8be78",
+        "android_client_info": {
+          "package_name": "com.shaurya.legaldiary"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "783209908969-5p3q8i1l9sp8ien4ike9iapme5sqnd52.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shaurya.legaldiary",
+            "certificate_hash": "3d8da3f5d6e8ccdd5999dc4e0b7b23447bb98663"
+          }
+        },
+        {
+          "client_id": "783209908969-n6t7c3r3pjmsj5poovq7p94k4oungqak.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shaurya.legaldiary",
+            "certificate_hash": "bd8868964924eecd38049b9ddf4272ada33387f0"
+          }
+        },
+        {
+          "client_id": "783209908969-4abq0ah5elk0ov9gcctgs7oemnut1fhn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-GCMSLqMP0i_6XSgLnGDSSu-mS5Chj_U"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "783209908969-4abq0ah5elk0ov9gcctgs7oemnut1fhn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

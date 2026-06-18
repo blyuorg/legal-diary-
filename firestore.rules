@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── User profiles ────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // ── Clients ─────────────────────────────────────────────────────────
+    match /clients/{docId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // ── Cases + nested Documents subcollection ───────────────────────────
+    match /cases/{caseId} {
+      allow read, write: if request.auth != null;
+
+      match /documents/{docId} {
+        allow read, write: if request.auth != null;
+      }
+    }
+
+    // ── Hearings ─────────────────────────────────────────────────────────
+    match /hearings/{docId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // ── Online Meetings ───────────────────────────────────────────────────
+    // Only the meeting creator (uid field) can read, write, or delete.
+    match /meetings/{docId} {
+      allow read, write: if request.auth != null
+          && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null
+          && request.auth.uid == request.resource.data.uid;
+    }
+
+    // ── Legacy flat /documents collection ────────────────────────────────
+    match /documents/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
